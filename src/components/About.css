@@ -1,0 +1,80 @@
+/* Premium About section styles: blended illustration, soft glow, subtle hover + float */
+.about-inner {
+  position: relative;
+}
+
+.about-text em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.about-illustration-wrap {
+  overflow: visible;
+  pointer-events: none;
+}
+
+.illustration-outer {
+  position: relative;
+  width: min(520px, 56%);
+  max-width: 680px;
+  display: block;
+  transform-origin: center;
+  pointer-events: auto;
+}
+
+.illustration-glow {
+  position: absolute;
+  right: -6%;
+  top: 10%;
+  width: 70%;
+  height: 60%;
+  background: radial-gradient(closest-side, rgba(125,95,255,0.12), rgba(125,95,255,0.03) 45%, transparent 70%);
+  filter: blur(28px);
+  z-index: 1;
+  transform: translateZ(0);
+  pointer-events: none;
+}
+
+.about-illustration {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  z-index: 2;
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 18px 40px rgba(0,0,0,0.6)) saturate(1.02) contrast(1.02);
+  transition: transform 300ms ease, filter 300ms ease;
+  -webkit-mask-image: radial-gradient(circle at 50% 30%, rgba(0,0,0,1) 60%, rgba(0,0,0,0.95) 72%, rgba(0,0,0,0.0) 100%);
+  mask-image: radial-gradient(circle at 50% 30%, rgba(0,0,0,1) 60%, rgba(0,0,0,0.95) 72%, rgba(0,0,0,0.0) 100%);
+}
+
+.illustration-outer:hover .about-illustration {
+  transform: translateY(-6px) scale(1.02);
+  filter: drop-shadow(0 30px 60px rgba(0,0,0,0.62)) saturate(1.05) contrast(1.03);
+}
+
+/* floating animation for subtle premium motion */
+@keyframes floatY {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+.illustration-outer { animation: floatY 6s ease-in-out infinite; }
+
+/* allow slight overflow to the right for a premium look */
+.about-illustration-wrap { margin-right: -6vw; }
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .illustration-outer { width: min(420px, 62%); }
+  .about-illustration-wrap { margin-right: -4vw; }
+}
+
+@media (max-width: 768px) {
+  .about-inner { gap: 24px; }
+  .about-illustration-wrap { width: 100%; margin-right: 0; display:flex; justify-content:center; }
+  .illustration-outer { width: 72%; animation: none; }
+  .illustration-glow { display: none; }
+  .about-illustration { -webkit-mask-image: none; mask-image: none; box-shadow: 0 18px 36px rgba(0,0,0,0.55); }
+}
