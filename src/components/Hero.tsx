@@ -6,13 +6,19 @@ import avatarImg from "../assets/avatar.jpg";
 interface HeroProps {
   onScrollTo: (sectionId: string) => void;
 }
+interface HeroProps {
+  onScrollTo: (sectionId: string) => void;
+  roleIntervalMs?: number;
+  showRoleControls?: boolean;
+}
 
-export const Hero: React.FC<HeroProps> = ({ onScrollTo }) => {
+export const Hero: React.FC<HeroProps> = ({ onScrollTo, roleIntervalMs, showRoleControls }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   
-  const roles = ["Creative", "Developer", "Analyst",];
+  const roles = ["Problem Solving", "Machine Learning", "Data Analyst",];
   const [roleIndex, setRoleIndex] = useState(0);
+  const [intervalMs, setIntervalMs] = useState<number>(roleIntervalMs ?? 2100);
 
   // Video Streaming Load
   useEffect(() => {
@@ -71,9 +77,9 @@ export const Hero: React.FC<HeroProps> = ({ onScrollTo }) => {
   useEffect(() => {
     const interval = setInterval(() => {
       setRoleIndex((prev) => (prev + 1) % roles.length);
-    }, 1500);
+    }, intervalMs);
     return () => clearInterval(interval);
-  }, [roles.length]);
+  }, [roles.length, intervalMs]);
 
   return (
     <section
@@ -125,19 +131,37 @@ export const Hero: React.FC<HeroProps> = ({ onScrollTo }) => {
 
         {/* Role line */}
         <div className="blur-in text-base md:text-xl text-muted font-medium mb-6 select-none h-8">
-          <span>A </span>
+          <span>Aspiring Data Scientist specializing in </span>
           <span
             key={roleIndex}
             className="font-display italic text-text-primary animate-role-fade-in inline-block mx-1 font-semibold"
           >
             {roles[roleIndex]}
           </span>
-          <span> lives in Hyderabad.</span>
+          {showRoleControls && (
+            <span className="ml-3 inline-flex items-center gap-2">
+              <button
+                aria-label="Decrease role speed"
+                onClick={() => setIntervalMs((v) => Math.max(250, v - 250))}
+                className="text-xs px-2 py-1 rounded bg-stroke/40 hover:bg-stroke"
+              >
+                -
+              </button>
+              <span className="text-xs text-muted">{intervalMs}ms</span>
+              <button
+                aria-label="Increase role speed"
+                onClick={() => setIntervalMs((v) => Math.min(5000, v + 250))}
+                className="text-xs px-2 py-1 rounded bg-stroke/40 hover:bg-stroke"
+              >
+                +
+              </button>
+            </span>
+          )}
         </div>
 
         {/* Description */}
         <p className="blur-in text-sm md:text-base text-muted max-w-md mb-8 leading-relaxed font-light">
-          Designing seamless digital interactions by focusing on the unique nuances which bring systems to life.
+          Exploring technology and building projects that make an impact.
         </p>
 
         {/* CTA Buttons */}

@@ -32,10 +32,10 @@ const projects: Project[] = [
   },
   {
     id: "human-perspective",
-    title: "Crop Recommendation System",
-    category: "Crop Recommendation System",
+    title: "Seasonal Agriculture Performance Analysis",
+    category: "Seasonal Agriculture Performance Analysis",
     image: "https://i.pinimg.com/736x/a0/f7/14/a0f714b2a38a814eb885ee7f1b68912f.jpg",
-    link: "https://github.com/peddisharath/Crop-Recommendation-System",
+    link: "https://github.com/peddisharath/Seasonal-Agriculture-Performance-Analysis",
     colSpan: "md:col-span-5",
     aspectRatio: "aspect-[4/3] md:aspect-square"
   },

@@ -2,7 +2,6 @@ import React from "react";
 import {
   FaHtml5,
   FaCss3Alt,
-  FaReact,
   FaJs,
   FaGitAlt,
   FaPython,
@@ -23,7 +22,6 @@ interface SkillItem {
 const skills: SkillItem[] = [
   { icon: <FaHtml5 />, name: "HTML", color: "#E34F26" },
   { icon: <FaCss3Alt />, name: "CSS", color: "#1572B6" },
-  { icon: <FaReact />, name: "React", color: "#61DAFB" },
   { icon: <FaJs />, name: "JavaScript", color: "#F7DF1E" },
   { icon: <FaGitAlt />, name: "Git", color: "#F05032" },
   { icon: <SiMongodb />, name: "MongoDB", color: "#47A248" },

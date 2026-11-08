@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from "react";
 import Hls from "hls.js";
 import gsap from "gsap";
+import { FaGithub, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
+import { Mail } from "lucide-react";
 
 export const Footer: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -110,10 +112,23 @@ export const Footer: React.FC = () => {
         {/* CTA Email Button */}
         <a
           href="mailto:sharathpeddi2006@gmail.com"
-          className="relative rounded-full text-base font-semibold transition-all duration-300 hover:scale-105 flex items-center justify-center cursor-pointer border border-stroke bg-bg/70 backdrop-blur-sm text-text-primary px-8 py-4 group"
+          className="relative rounded-full text-base font-semibold transition-all duration-300 hover:scale-105 flex items-center justify-center gap-3 cursor-pointer border border-stroke bg-bg/70 backdrop-blur-sm text-text-primary px-8 py-4 group"
         >
           <span className="absolute inset-[-1.5px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-[1.5px] accent-gradient rounded-full -z-10" />
+          <Mail aria-hidden="true" size={17} />
           <span className="relative z-10">sharathpeddi2006@gmail.com</span>
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/sharath-peddi/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Connect on LinkedIn"
+          className="mt-3 relative rounded-full text-base font-semibold transition-all duration-300 hover:scale-105 flex items-center justify-center gap-3 cursor-pointer border border-stroke bg-bg/70 backdrop-blur-sm text-text-primary px-8 py-4 group"
+        >
+          <span className="absolute inset-[-1.5px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-[1.5px] accent-gradient rounded-full -z-10" />
+          <FaLinkedinIn aria-hidden="true" size={17} />
+          <span className="relative z-10">Peddi Sharath</span>
         </a>
       </div>
 
@@ -134,24 +149,30 @@ export const Footer: React.FC = () => {
             href="https://x.com/Sharath9951"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-text-primary transition-colors duration-200 font-medium"
+            aria-label="Twitter"
+            className="flex items-center gap-2 hover:text-text-primary transition-colors duration-200 font-medium"
           >
+            <FaXTwitter aria-hidden="true" size={14} />
             Twitter
           </a>
           <a
             href="https://www.linkedin.com/in/sharath-peddi/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-text-primary transition-colors duration-200 font-medium"
+            aria-label="LinkedIn"
+            className="flex items-center gap-2 hover:text-text-primary transition-colors duration-200 font-medium"
           >
+            <FaLinkedinIn aria-hidden="true" size={14} />
             LinkedIn
           </a>
           <a
             href="https://github.com/peddisharath"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-text-primary transition-colors duration-200 font-medium"
+            aria-label="GitHub"
+            className="flex items-center gap-2 hover:text-text-primary transition-colors duration-200 font-medium"
           >
+            <FaGithub aria-hidden="true" size={14} />
             GitHub
           </a>
         </div>

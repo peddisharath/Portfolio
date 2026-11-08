@@ -25,8 +25,8 @@ const entries: JournalEntry[] = [
   },
   {
     id: "understanding-nuance",
-    title: "Introduction to Cryptography and Network Security - Saylor",
-    image: "https://media.licdn.com/dms/image/v2/C4E22AQE-TDnkWIBE0w/feedshare-shrink_800/feedshare-shrink_800/0/1675879807306?e=2147483647&v=beta&t=ZP3MIfPe9vfXo-bX2MJUaAZlvthnOQhjUev0Xk4si8U"
+    title: "Fundamentals of Deep Learning — NVIDIA (Workshop)",
+    image: "https://i.pinimg.com/1200x/3c/16/69/3c166947763be9a6a9e2be1416447f00.jpg"
   }
 ];
 

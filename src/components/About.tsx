@@ -37,19 +37,27 @@ export const About: React.FC = () => {
             {/* Description Paragraphs */}
             <div className="space-y-4 text-xs md:text-sm text-muted font-light leading-relaxed">
               <p>
-                AI/ML-focused Computer Science student at SR University with hands-on internship
-                experience in machine learning, web development, and cloud computing.
+                Computer Science student specializing in AI/ML at SR University, aspiring to build a career 
+                in Data Analytics and Data Science.
               </p>
               <p>
-                Skilled in Python, JavaScript, SQL, and modern development tools, with a strong interest in building
-                intelligent systems that solve real problems. Developed projects in NLP, recommendation systems,
-                real-time data applications. 
+                Skilled in Python, SQL, Pandas, NumPy, Matplotlib, Scikit-learn, and PyTorch, with hands-on experience 
+                in Machine Learning, Deep Learning, NLP, recommendation systems, and data analysis projects.
               </p>
               <p>
-                Currently exploring AI, Data Analytics, cloud technologies, and frontend development with the goal of 
-                creating impactful and scalable products.
+                Interested in exploratory data analysis, data visualization, predictive modeling, and extracting actionable insights from data. Continuously developing 
+                my skills in Statistics, Machine Learning, Deep Learning, and Data Science to solve real-world problems.
               </p>
             </div>
+
+            <a
+              href="https://drive.google.com/file/d/1VvVU0qrMWm00ZytL5pg0yDPfKz9xggIn/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center rounded-full border border-stroke px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-text-primary transition-colors duration-300 hover:bg-text-primary hover:text-bg"
+            >
+              View Resume
+            </a>
           </motion.div>
 
           {/* Right Column: Image */}
